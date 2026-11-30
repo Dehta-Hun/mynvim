@@ -30,12 +30,14 @@ return {
         ["<C-e>"] = cmp.mapping.abort(),
         ["<CR>"] = cmp.mapping.confirm({ select = false }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
       }),
-      sources = cmp.config.sources({
-        { name = "nvim_lsp" },
-        { name = "luasnip" }, -- For luasnip users.
-        { name = "buffer" },
-        { name = "path" },
-      }),
+      -- cmp.config.sources() overwrites group_index, so groups are spelled out here
+      sources = {
+        { name = "lazydev", group_index = 0 }, -- when lazydev has candidates, the group 1 sources are skipped
+        { name = "nvim_lsp", group_index = 1 },
+        { name = "luasnip", group_index = 1 }, -- For luasnip users.
+        { name = "buffer", group_index = 1 },
+        { name = "path", group_index = 1 },
+      },
     })
     -- Set configuration for specific filetype.
     cmp.setup.filetype("gitcommit", {
