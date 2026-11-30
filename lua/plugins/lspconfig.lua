@@ -15,6 +15,7 @@ return {
     vim.keymap.set("n", "K", vim.lsp.buf.hover)
     vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, {})
     vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
+    vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
     vim.keymap.set("n", "gq", vim.lsp.buf.format, {})
 
     lspconfig["jedi_language_server"] = {
@@ -28,17 +29,19 @@ return {
           -- disableLanguageServices = true,
           analysis = {
             typeCheckingMode = "off",
-            useLibraryCodeForTypes = true,
-            autoFormatStrings = false,
-            inlayHints = {
-              variableTypes = true,
-              -- useLibraryCodeForTypes = true,
-              -- callArgumentNames = true,
-              -- callArgumentNamesMatching = true,
-              -- functionReturnTypes = true,
-              -- genericTypes = false,
-              -- reportUnknownParameterType = true,
-            },
+            diagnosticMode = "openFilesOnly",
+            autoImportCompletions = true,
+            -- useLibraryCodeForTypes = true,
+            -- autoFormatStrings = false,
+            -- inlayHints = {
+            --   variableTypes = true,
+            --   useLibraryCodeForTypes = true,
+            --   callArgumentNames = true,
+            --   callArgumentNamesMatching = true,
+            --   functionReturnTypes = true,
+            --   genericTypes = false,
+            --   reportUnknownParameterType = true,
+            -- },
           },
         },
       },
@@ -51,6 +54,15 @@ return {
     }
 
     lspconfig["bashls"] = {
+      capabilities = capabilities,
+      filetypes = { "bash", "sh", "zsh" },
+      settings = {
+        bashIde = {
+          globPattern = "*@(.sh|.inc|.bash|.zsh|.command)",
+        },
+      },
+    }
+    lspconfig["shuck"] = {
       capabilities = capabilities,
       filetypes = { "bash", "sh", "zsh" },
       settings = {
@@ -133,7 +145,8 @@ return {
       "html",
       "docker_compose_language_service",
       "dockerls",
-      "bashls",
+      -- "bashls",
+      "shuck",
       "jsonls",
       "lua_ls",
       "gopls",
