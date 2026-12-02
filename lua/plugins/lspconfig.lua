@@ -91,6 +91,9 @@ return {
       },
     }
 
+    -- format-on-save for python files under Corp-FWaaS (see on_attach below)
+    local ruff_format_augroup = vim.api.nvim_create_augroup("ruff-format-on-save", { clear = false })
+
     lspconfig["ruff"] = {
       init_options = {
         settings = {
@@ -114,15 +117,14 @@ return {
           root = client.config.root_dir
         end
 
-        local can_format = false
-        if client.supports_method then
-          can_format = client:supports_method("textDocument/formatting")
-        elseif client.server_capabilities and client.server_capabilities.documentFormattingProvider == true then
-          can_format = true
-        end
-
-        if can_format and root:match("Corp%-FWaaS") then
+        -- no supports_method() check here on purpose: ruff registers its formatting
+        -- capability ~100ms after attaching, so it is still false for the first python
+        -- buffer opened in a session. vim.lsp.buf.format() re-checks the capability
+        -- at save time instead and no-ops if ruff is not ready yet.
+        if root:match("Corp%-FWaaS") then
+          vim.api.nvim_clear_autocmds({ group = ruff_format_augroup, buffer = bufnr }) -- dedupe on :LspRestart
           vim.api.nvim_create_autocmd("BufWritePre", {
+            group = ruff_format_augroup,
             buffer = bufnr,
             callback = function()
               vim.lsp.buf.format()
