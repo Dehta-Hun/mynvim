@@ -20,9 +20,9 @@ return {
   --
   config = function()
     vim.opt.termguicolors = true
+    vim.keymap.set("n", "<A-n>", vim.cmd.NvimTreeToggle)
+    vim.keymap.set("n", "<leader>e", vim.cmd.NvimTreeFocus)
     require("nvim-tree").setup({
-      vim.keymap.set("n", "<A-n>", vim.cmd.NvimTreeToggle),
-      vim.keymap.set("n", "<leader>e", vim.cmd.NvimTreeFocus),
       sort_by = "case_sensitive",
       filters = {
         dotfiles = false,

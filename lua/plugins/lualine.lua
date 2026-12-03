@@ -56,10 +56,7 @@ return {
 
             filetype_names = {
               TelescopePrompt = "Telescope",
-              dashboard = "Dashboard",
               lazy = "Lazy",
-              fzf = "FZF",
-              alpha = "Alpha",
             }, -- Shows specific buffer name for that filetype ( { `filetype` = `buffer_name`, ... } )
             use_mode_colors = true,
 

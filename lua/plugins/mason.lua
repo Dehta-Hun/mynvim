@@ -11,15 +11,18 @@ return {
       require("mason-lspconfig").setup({
         automatic_enable = false,
         ensure_installed = {
-          "ansiblels",
+          "basedpyright",
           "ruff",
-          "lua_ls",
-          "jedi_language_server",
+          "ansiblels",
+          "ts_ls",
           "lemminx",
+          "html",
           "dockerls",
           "docker_compose_language_service",
           "jsonls",
+          "lua_ls",
           "gopls",
+          -- "shuck" is not in mason (cargo install shuck-cli), so it stays out
         },
       })
     end,

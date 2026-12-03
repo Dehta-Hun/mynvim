@@ -42,6 +42,11 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("n", "J", "mzJ`z")
 
+-- commenting: built-in gc/gcc operator (native since nvim 0.12, replaces Comment.nvim)
+-- same keys as before: ` /` toggles the current line, ` /` in visual mode toggles the selection
+vim.keymap.set("n", " /", "gcc", { remap = true, desc = "Toggle comment line" })
+vim.keymap.set("x", " /", "gc", { remap = true, desc = "Toggle comment" })
+
 -- greatest remap ever
 vim.keymap.set("x", "<leader>p", [["_dP]])
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])

@@ -19,6 +19,7 @@ vim.diagnostic.config({ virtual_text = true, severity_sort = true })
 
 vim.opt.swapfile = false
 vim.opt.backup = false
+vim.fn.mkdir(os.getenv("HOME") .. "/.nvim/undodir", "p") -- persistent undo needs the dir to exist
 vim.opt.undodir = os.getenv("HOME") .. "/.nvim/undodir"
 vim.opt.undofile = true
 vim.opt.colorcolumn = "120"
@@ -57,30 +58,3 @@ vim.filetype.add({
     [".*ansible(.*/?)%w*.ya?ml"] = "yaml.ansible", -- treat ansible directory as ansible playbooks
   },
 })
--- vim.api.nvim_create_autocmd("BufWritePost", {
---   callback = function()
---     local buf = 0
---     local path = vim.api.nvim_buf_get_name(buf):match(".*/test_jsons/.+%.json$")
-
---     if not path then
---       return
---     end
-
---     -- run formatter
---     os.execute(string.format("python ~/Corp-FWaaS/test/tools/json_format.py format %q", path))
-
---     -- reload WITHOUT killing undo
---     vim.cmd("silent! noautocmd undojoin | edit!")
---   end,
--- })
--- RSync repo to testmachine
--- vim.api.nvim_create_autocmd("BufWritePost", {
---     callback = function()
---         local path = vim.api.nvim_buf_get_name(0):match(".*Corp.FWaaS.*")
---         if path then
---             os.execute(
---                 'tmux new-session -d "rsync -aP ~/Corp-FWaaS qc-fwaas-manual-kvm-mironov-2.avp.ru: > /dev/null 2>&1"'
---             )
---         end
---     end,
--- })

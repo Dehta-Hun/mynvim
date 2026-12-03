@@ -2,6 +2,19 @@ return {
   "folke/snacks.nvim",
   priority = 1000,
   lazy = false,
+  keys = {
+    -- replaces nvterm: floating terminal toggle, same geometry as the old nvterm float
+    {
+      "<A-i>",
+      function()
+        Snacks.terminal(nil, {
+          win = { position = "float", width = 0.5, height = 0.3, row = 0.3, col = 0.25, border = "single" },
+        })
+      end,
+      mode = { "n", "t", "v", "x" },
+      desc = "Toggle float terminal",
+    },
+  },
   ---@type snacks.Config
   opts = {
     -- your configuration comes here

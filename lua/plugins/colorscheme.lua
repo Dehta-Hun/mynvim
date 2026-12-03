@@ -74,7 +74,6 @@ return {
         auto_integrations = true,
         integrations = {
           diffview = true,
-          fzf = true,
           mason = true,
           neotest = true,
           dap = true,
@@ -91,12 +90,7 @@ return {
           cmp = true,
           gitsigns = true,
           nvimtree = true,
-          notify = true,
           lsp_trouble = true,
-          mini = {
-            enabled = true,
-            indentscope_color = "",
-          },
           -- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
         },
       })
