@@ -5,6 +5,12 @@ rules:
     require-starting-space: true
     ignore-shebangs: true
     min-spaces-from-content: 1
+  # yamlfix emits "[x]" while the docker-compose LS and hand edits produce "[ x ]";
+  # accept up to one space inside flow collections so either output stays lint-clean
+  brackets:
+    max-spaces-inside: 1
+  braces:
+    max-spaces-inside: 1
   line-length:
     max: 120
     level: warning
