@@ -94,10 +94,16 @@ return {
     -- format-on-save for python files under Corp-FWaaS (see on_attach below)
     local ruff_format_augroup = vim.api.nvim_create_augroup("ruff-format-on-save", { clear = false })
 
+    -- only exists on the work machine; nil makes ruff fall back to its own config discovery
+    local fwaas_pyproject = vim.fn.expand("~/Corp-FWaaS/test/pyproject.toml")
+    if vim.fn.filereadable(fwaas_pyproject) ~= 1 then
+      fwaas_pyproject = nil
+    end
+
     lspconfig["ruff"] = {
       init_options = {
         settings = {
-          configuration = vim.fn.expand("~/Corp-FWaaS/test/pyproject.toml"),
+          configuration = fwaas_pyproject,
           args = {},
           lint = {
             enable = true,
