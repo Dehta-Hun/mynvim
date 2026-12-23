@@ -2,3 +2,6 @@ line_length = 120
 sequence_style = "keep_style"
 whitelines = 1
 comments_min_spaces_from_content = 1
+# keep existing quotes: yamlfix would otherwise unquote e.g. "9696:9696",
+# which docker-compose then reads as a sexagesimal number
+preserve_quotes = true

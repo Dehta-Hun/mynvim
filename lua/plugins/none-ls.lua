@@ -5,6 +5,17 @@ return {
   },
   config = function()
     local null_ls = require("null-ls")
+
+    -- only exists on the work machine; without --config-file mypy falls back to its own config discovery
+    local fwaas_pyproject = vim.fn.expand("~/Corp-FWaaS/test/pyproject.toml")
+    if vim.fn.filereadable(fwaas_pyproject) ~= 1 then
+      fwaas_pyproject = nil
+    end
+    local mypy_args = { "--cache-dir", vim.fn.expand("~/.cache/mypy") } -- ← new cache location
+    if fwaas_pyproject then
+      vim.list_extend(mypy_args, { "--config-file", fwaas_pyproject })
+    end
+
     null_ls.setup({
       temp_dir = vim.fn.expand("/tmp"),
       sources = {
@@ -27,12 +38,7 @@ return {
         }),
         null_ls.builtins.diagnostics.mypy.with({
           filetypes = { "python" },
-          extra_args = {
-            "--config-file",
-            vim.fn.expand("~/Corp-FWaaS/test/pyproject.toml"),
-            "--cache-dir",
-            vim.fn.expand("~/.cache/mypy"), -- ← new cache location
-          },
+          extra_args = mypy_args,
         }),
         -- null_ls.builtins.formatting.tidy,
         require("none-ls.diagnostics.eslint"), -- requires none-ls-extras.nvim
