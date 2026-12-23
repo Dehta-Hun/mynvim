@@ -62,7 +62,7 @@ return {
         },
       },
     }
-    lspconfig["shuck"] = {
+    lspconfig["shfmt"] = {
       capabilities = capabilities,
       filetypes = { "bash", "sh", "zsh" },
       settings = {
@@ -145,7 +145,7 @@ return {
       "docker_compose_language_service",
       "dockerls",
       -- "bashls",
-      "shuck",
+      "shfmt",
       "jsonls",
       "lua_ls",
       "gopls",
